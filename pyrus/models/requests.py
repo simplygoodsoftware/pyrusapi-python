@@ -235,6 +235,7 @@ class TaskCommentRequest:
             skip_notification (:obj:`bool`, optional): Flag indicating that users notification should be skipped
             skip_auto_reopen (:obj:`bool`, optional): Flag indicating that task reopening should be skipped (only affects closed tasks)
             edit_comment_id (:obj:`int`, optional): Existing task comment id to be edited
+            pin (:obj:`models.entities.TaskCommentPin`, optional): Pin or unpin an existing comment. Can only be combined with skip_notification and skip_auto_reopen.
         Args(Simple task comment):
             participants_added (:obj:`list` of :obj:`models.entities.Person`, optional): List of participants to add to the task
             participants_removed (:obj:`list` of :obj:`models.entities.Person`, optional): List of participants to remove from the task
@@ -264,7 +265,7 @@ class TaskCommentRequest:
                  subscribers_rerequested=None, subject=None,
                  participants_removed=None, channel=None, spent_minutes=None,
                  skip_satisfaction = None, edit_comment_id = None, skip_notification = None,
-                 skip_auto_reopen = None, integration_id = None):
+                 skip_auto_reopen = None, integration_id = None, pin=None):
         if text:
             self.text = text
         if subject:
@@ -505,6 +506,29 @@ class TaskCommentRequest:
             if not isinstance(skip_auto_reopen, bool):
                 raise TypeError('skip_auto_reopen must be bool')
             self.skip_auto_reopen = skip_auto_reopen
+        if pin is not None:
+            if not isinstance(pin, entities.TaskCommentPin):
+                raise TypeError('pin must be an instance of models.entities.TaskCommentPin')
+            self.pin = pin
+
+
+class CommentDescription:
+    """A task and the comment request to apply to it in a batch."""
+
+    def __init__(self, task_id, comment, previous_note_id=None):
+        self.task_id = task_id
+        self.comment = comment
+        if previous_note_id is not None:
+            self.previous_note_id = previous_note_id
+
+
+class MultipleTasksChangeRequest:
+    """Comment on several tasks in one transaction."""
+
+    def __init__(self, comments, no_tasks_in_response=False):
+        self.comments = comments
+        self.no_tasks_in_response = no_tasks_in_response
+
 
 class AnnouncementCommentRequest:
     """

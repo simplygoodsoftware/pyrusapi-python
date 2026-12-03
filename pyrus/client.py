@@ -225,6 +225,13 @@ class PyrusAPI:
         response = self._perform_post_request('/tasks/{}/comments'.format(task_id), task_comment_request)
         return resp.TaskResponse(**response)
     
+    def comment_multiple_tasks_in_one_transaction(self, request):
+        """Apply a MultipleTasksChangeRequest and return a MultipleTasksChangeResponse."""
+        if not isinstance(request, req.MultipleTasksChangeRequest):
+            raise TypeError('request must be an instance of models.requests.MultipleTasksChangeRequest')
+        response = self._perform_post_request('/tasks/comments', request)
+        return resp.MultipleTasksChangeResponse(**response)
+
     def comment_announcement(self, announcement_id, announcement_comment_request):
         """
         Add announcement comment. This method returns the announcement with all comments.
