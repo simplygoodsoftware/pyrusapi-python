@@ -639,7 +639,7 @@ class PyrusAPI:
             class:`models.responses.ProfileResponse` object
         """
 
-        response = self._perform_get_request('/profile?withinactive={}'.format(include_inactive))
+        response = self._perform_get_request('/profile?include_inactive={}'.format(include_inactive))
         return resp.ProfileResponse(**response)
 
     def get_inbox(self, tasks_count = 50, group_tasks_count = 50):
