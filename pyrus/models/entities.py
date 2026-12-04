@@ -782,6 +782,10 @@ class Bot:
             avatar_id (:obj:`int`): Bot avatar id
             external_avatar_id (:obj:`int`): Bot external avatar id
             supervisors (:obj:`list` of :obj:`int`, optional): Supervisor person ids. None if omitted by the API.
+            type (:obj:`str`, optional): Bot type, 'webhook', 'ai', or 'script'
+            prompt (:obj:`str`, optional): AI bot prompt
+            execution_delay_seconds (:obj:`int`, optional): AI bot execution delay in seconds
+            allow_write_to_external_channels (:obj:`bool`, optional): Whether the AI bot can write to external channels
     """
 
     def __init__(self, **kwargs):
@@ -803,6 +807,10 @@ class Bot:
         self.avatar_id = kwargs.get('avatar_id')
         self.external_avatar_id = kwargs.get('external_avatar_id')
         self.supervisors = kwargs.get('supervisors')
+        self.type = kwargs.get('type')
+        self.prompt = kwargs.get('prompt')
+        self.execution_delay_seconds = kwargs.get('execution_delay_seconds')
+        self.allow_write_to_external_channels = kwargs.get('allow_write_to_external_channels')
 
 
 class Role:

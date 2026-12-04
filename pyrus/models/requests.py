@@ -810,9 +810,15 @@ class CreateBotRequest:
             hook_url (:obj:`str`, optional): Bot webhook URL
             external_id (:obj:`str`, optional): Bot identifier in an external system
             add_supervisors (:obj:`list` of :obj:`int`, optional): Person ids to assign as initial supervisors
+            type (:obj:`str`, optional): Bot type, 'webhook' by default or 'ai'
+            prompt (:obj:`str`, optional): AI bot prompt
+            execution_delay_seconds (:obj:`int`, optional): AI bot execution delay in seconds
+            allow_write_to_external_channels (:obj:`bool`, optional): Whether the AI bot can write to external channels
     """
 
-    def __init__(self, name, hook_url=None, external_id=None, add_supervisors=None):
+    def __init__(self, name, hook_url=None, external_id=None, add_supervisors=None,
+                 type=None, prompt=None, execution_delay_seconds=None,
+                 allow_write_to_external_channels=None):
         self.name = name
         if hook_url is not None:
             self.hook_url = hook_url
@@ -820,6 +826,14 @@ class CreateBotRequest:
             self.external_id = external_id
         if add_supervisors is not None:
             self.add_supervisors = add_supervisors
+        if type is not None:
+            self.type = type
+        if prompt is not None:
+            self.prompt = prompt
+        if execution_delay_seconds is not None:
+            self.execution_delay_seconds = execution_delay_seconds
+        if allow_write_to_external_channels is not None:
+            self.allow_write_to_external_channels = allow_write_to_external_channels
 
 
 class UpdateBotRequest:
@@ -838,11 +852,15 @@ class UpdateBotRequest:
             time_zone_offset (:obj:`int`, optional): Bot time zone offset
             add_supervisors (:obj:`list` of :obj:`int`, optional): Person ids to add as supervisors
             remove_supervisors (:obj:`list` of :obj:`int`, optional): Person ids to remove from the supervisors list
+            prompt (:obj:`str`, optional): AI bot prompt
+            execution_delay_seconds (:obj:`int`, optional): AI bot execution delay in seconds
+            allow_write_to_external_channels (:obj:`bool`, optional): Whether the AI bot can write to external channels
     """
 
     def __init__(self, name=None, hook_url=None, is_enabled=None, bot_settings=None,
                  description=None, rights=None, send_only_last_comment=None, locale=None,
-                 time_zone_offset=None, add_supervisors=None, remove_supervisors=None):
+                 time_zone_offset=None, add_supervisors=None, remove_supervisors=None,
+                 prompt=None, execution_delay_seconds=None, allow_write_to_external_channels=None):
         fields = {
             'name': name,
             'hook_url': hook_url,
@@ -855,6 +873,9 @@ class UpdateBotRequest:
             'time_zone_offset': time_zone_offset,
             'add_supervisors': add_supervisors,
             'remove_supervisors': remove_supervisors,
+            'prompt': prompt,
+            'execution_delay_seconds': execution_delay_seconds,
+            'allow_write_to_external_channels': allow_write_to_external_channels,
         }
         for field, value in fields.items():
             if value is not None:
