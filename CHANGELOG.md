@@ -5,10 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [2.52.0] - 2026-12-03
+## [2.52.0] - 2026-12-07
 ### Added
 - Pin and unpin task comments and private notes. Read pin events and current pin state from task comments.
 - Apply comment changes to multiple tasks in one transaction.
+
+## [2.51.1] - 2026-12-03
+### Fixed
+- `get_profile(include_inactive=True)` now includes inactive employees in the organization profile.
 
 ## [2.51.0] - 2026-11-11
 ### Added
