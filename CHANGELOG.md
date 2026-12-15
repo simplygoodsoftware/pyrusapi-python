@@ -7,8 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.52.0] - 2026-12-07
 ### Added
-- Pin and unpin task comments and private notes. Read pin events and current pin state from task comments.
-- Apply comment changes to multiple tasks in one transaction.
+- Pin and unpin task comments and private notes with `TaskCommentPin`. Read pin events and current pin state from task comments.
+- Use `comment_multiple_tasks_in_one_transaction` for batch comment changes, including pin and unpin actions. Omit `previous_note_id` to skip the task version check.
 
 ## [2.51.1] - 2026-12-03
 ### Fixed
