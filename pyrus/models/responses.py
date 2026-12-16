@@ -164,6 +164,17 @@ class TaskResponse(BaseResponse):
         super(TaskResponse, self).__init__(**kwargs)
 
 
+class MultipleTasksChangeResponse(BaseResponse):
+    """The tasks returned by a batch change, including their comments."""
+
+    tasks = None
+
+    def __init__(self, **kwargs):
+        if kwargs.get('tasks') is not None:
+            self.tasks = [entities.TaskWithComments(**task) for task in kwargs['tasks']]
+        super(MultipleTasksChangeResponse, self).__init__(**kwargs)
+
+
 class AnnouncementResponse(BaseResponse):
     """
         AnnouncementResponse

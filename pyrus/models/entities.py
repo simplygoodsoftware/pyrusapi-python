@@ -499,12 +499,22 @@ class Subscriber:
             self.approval_choice = kwargs['approval_choice']
 
 
+class TaskCommentPin:
+    """An action that pins or unpins a task comment or private note."""
+
+    def __init__(self, comment_id, is_pinned):
+        self.comment_id = comment_id
+        self.is_pinned = is_pinned
+
+
 class TaskComment:
     """
         Task comment
 
         Attributes:
             id (:obj:`int`): Comment id
+            pin (:obj:`models.entities.TaskCommentPin`, optional): Pin or unpin action
+            is_pinned (:obj:`bool`, optional): Whether this comment is currently pinned
             text (:obj:`str`): Comment text
             mentions (:obj:`list` of :obj:`int`) Mentioned users in comment text
             create_date (:obj:`datetime`): Comment creation date
@@ -675,6 +685,9 @@ class TaskComment:
             self.skip_notification = kwargs['skip_notification']
         if 'skip_auto_reopen' in kwargs:
             self.skip_auto_reopen = kwargs['skip_auto_reopen']
+        pin = kwargs.get('pin')
+        self.pin = TaskCommentPin(**pin) if pin is not None else None
+        self.is_pinned = kwargs.get('is_pinned')
 
 class TaskStep:
     """
